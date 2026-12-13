@@ -1,0 +1,18 @@
+# ---> Ansible
+*.retry
+.ansible/
+
+# Real data stays local: only the *.example* files are tracked
+vault.yml
+local.yml
+inventory*.ini
+!*.example.ini
+!Bash-Scripts to Ansible/converter/inventory.ini
+
+# Local run directories for the hardening playbook
+configuration/hardening/roles/
+configuration/hardening/test/
+
+# Claude Code
+CLAUDE.md
+.claude/settings.local.json

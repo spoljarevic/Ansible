@@ -2,13 +2,13 @@
 - name: Baseline hardening for Rocky Linux
   hosts: all
   become: true
+  # Each list loads the first file that exists: your gitignored file, or the
+  # tracked example (used by CI and as a template).
   vars_files:
-    - vault.yml
+    - [vault.yml, example-vault.yml]
+    - [local.yml, local.example.yml]
   vars:
-    hardening_user: ls
     hardening_user_shell: /bin/bash
-    ssh_pubkey_path: "~/.ssh/ionos.pub"
-    ssh_port: 2204
     firewall_ports:
       - "80/tcp"
       - "443/tcp"

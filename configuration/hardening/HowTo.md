@@ -5,9 +5,11 @@ host with a login user and podman ready for quadlets.
 
 ## Before you run it
 
-1. Make sure `~/.ssh/ionos.pub` exists on the machine you run `ansible-playbook`
-   from — it gets copied to the new user's `authorized_keys`.
-2. Edit `vault.yml` and set a real password and hostname:
+1. Copy `local.example.yml` to `local.yml` (gitignored) and set your user name,
+   SSH port and the path of your public key (`ssh_pubkey_path`). The key must
+   exist on the machine you run `ansible-playbook` from — it gets copied to the
+   new user's `authorized_keys`.
+2. Copy `example-vault.yml` to `vault.yml` (gitignored) and set a real password and hostname:
    ```yaml
    vault_ls_password: "your-password-here"
    vault_hostname: "your-hostname-here"
@@ -21,9 +23,12 @@ host with a login user and podman ready for quadlets.
    ```bash
    ansible-playbook -i <inventory> rockylinux-hardening.yml --ask-vault-pass
    ```
-5. **Keep your current session open.** Test a fresh SSH login on port `2204`
+5. **Keep your current session open.** Test a fresh SSH login on your `ssh_port`
    with the key before closing anything — password auth and root login are
    disabled by the end of the run.
+
+If `vault.yml` or `local.yml` is missing, the playbook falls back to the example
+file, so never run it for real without them.
 
 ## What it does
 
@@ -32,12 +37,12 @@ host with a login user and podman ready for quadlets.
   `neovim`, and SELinux tooling (via EPEL + base repos).
 - Enables and starts `chronyd`, `dnf-automatic.timer` (unattended security
   updates), and `firewalld`.
-- Creates user `ls` (home dir, bash shell, sudo via `wheel`) with the vault
+- Creates user `hardening_user` (home dir, bash shell, sudo via `wheel`) with the vault
   password, and installs your SSH key for it.
-- Opens `80/tcp`, `443/tcp`, `2204/tcp` in firewalld's public zone.
-- Adds an SELinux port label so `sshd` is allowed to bind port `2204`.
+- Opens `80/tcp`, `443/tcp` and `ssh_port` in firewalld's public zone.
+- Adds an SELinux port label so `sshd` is allowed to bind `ssh_port`.
 - Writes a `fail2ban` jail for `sshd` (1h ban, 10m findtime, 5 retries).
-- Hardens `sshd_config`: port `2204`, no root login, no password auth,
+- Hardens `sshd_config`: port `ssh_port`, no root login, no password auth,
   pubkey auth only — applied via `reload` (not `restart`) so existing
   sessions survive.
 

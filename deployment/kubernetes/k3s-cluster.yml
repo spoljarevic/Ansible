@@ -32,8 +32,8 @@
   hosts: k3s-workers
   become: true
   vars:
-    master_ip: "{{ hostvars['w2l-srv-aap'].ansible_host }}"
-    node_token: "{{ hostvars['w2l-srv-aap'].k3s_token_value }}"
+    master_ip: "{{ hostvars[groups['k3s-master'][0]].ansible_host }}"
+    node_token: "{{ hostvars[groups['k3s-master'][0]].k3s_token_value }}"
   tasks:
     - name: Download the K3s install script
       ansible.builtin.get_url:

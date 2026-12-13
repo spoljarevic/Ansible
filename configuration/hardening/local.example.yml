@@ -1,0 +1,5 @@
+---
+# Copy to local.yml (gitignored) and set your own values there.
+hardening_user: admin
+ssh_pubkey_path: "~/.ssh/id_ed25519.pub"
+ssh_port: 2222
